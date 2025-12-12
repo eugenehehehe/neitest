@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Portfolio — Temanmu</title>
+<style>
+  :root{
+    --bg1: #0f172a;
+    --bg2: #0b1220;
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --glass: rgba(255,255,255,0.06);
+    --glass-2: rgba(255,255,255,0.03);
+    --card-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    --radius: 14px;
+  }
+
+  /* smooth scroll to anchor */
+  html{scroll-behavior:smooth;}
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 60%);
+    color: #e6eef8;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.5;
+  }
+
+  /* Top hero */
+  header{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 24px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .container{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+  }
+
+  .hero{
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:32px;
+    align-items:center;
+  }
+
+  .hero-card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border-radius:var(--radius);
+    padding:34px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(6px);
+  }
+
+  h1{
+    margin:0 0 8px;
+    font-size: clamp(28px, 4vw, 44px);
+    letter-spacing: -0.02em;
+    color: white;
+  }
+  p.lead{
+    margin:0 0 18px;
+    color: #cfe9ff;
+    opacity:0.9;
+  }
+
+  .cta-row{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+
+  .btn{
+    display:inline-block;
+    padding:11px 18px;
+    border-radius:10px;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+  }
+
+  .btn-primary{
+    background: linear-gradient(90deg,var(--accent), var(--accent2));
+    color:white;
+    box-shadow: 0 6px 18px rgba(124,58,237,0.22);
+    border: none;
+  }
+
+  .btn-ghost{
+    color: #cfe9ff;
+    border:1px solid rgba(255,255,255,0.06);
+    background:transparent;
+  }
+
+  .avatar{
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    padding:28px;
+    border-radius:16px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:14px;
+  }
+  .avatar .photo{
+    width:160px;
+    height:160px;
+    border-radius:20px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    color:rgba(255,255,255,0.9);
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 -6px 18px rgba(0,0,0,0.25);
+  }
+
+  .skills{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .chip{
+    padding:6px 10px;
+    border-radius:999px;
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,0.03);
+    font-size:13px;
+    color:#d5e9ff;
+  }
+
+  /* Sections */
+  section{
+    padding:72px 24px;
+  }
+  .section-title{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .section-title h2{
+    margin:0;
+    font-size:20px;
+    letter-spacing: -0.01em;
+  }
+  .sub{
+    color:#9fb7d6;
+    font-size:13px;
+  }
+
+  /* Projects grid */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:18px;
+  }
+  .card{
+    background: linear-gradient(180deg,var(--glass), var(--glass-2));
+    border-radius:12px;
+    padding:18px;
+    border:1px solid rgba(255,255,255,0.03);
+    transition: transform .28s ease, box-shadow .28s ease;
+  }
+  .card:hover{ transform: translateY(-8px); box-shadow: 0 20px 40px rgba(2,6,23,0.6); }
+  .card h3{ margin:0 0 6px; font-size:16px; }
+  .card p{ margin:0 0 10px; font-size:13px; color:#cfe9ff; opacity:0.9; }
+  .tags{ display:flex; gap:8px; flex-wrap:wrap; }
+
+  .tag{ font-size:12px; background:rgba(0,0,0,0.16); padding:6px 8px; border-radius:8px; }
+
+  /* Contact / Footer */
+  .contact-card{
+    max-width:720px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:18px;
+    align-items:center;
+  }
+
+  .contact-card .left{
+    padding:20px;
+  }
+  .contact-card .right{
+    padding:20px;
+    display:flex;
+    gap:8px;
+    flex-direction:column;
+  }
+  .input{
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.04);
+    background: rgba(255,255,255,0.02);
+    color: #e7f6ff;
+    outline:none;
+  }
+
+  /* footer */
+  footer{
+    padding:40px 24px;
+    background: linear-gradient(180deg, rgba(10,14,25,0.6), rgba(5,8,12,0.6));
+    border-top:1px solid rgba(255,255,255,0.02);
+  }
+  .footer-inner{
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+  }
+
+  .scroll-bottom{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:60;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  /* small screens */
+  @media (max-width:980px){
+    .hero{ grid-template-columns:1fr; }
+    .grid{ grid-template-columns: repeat(2,1fr); }
+    .contact-card{ grid-template-columns: 1fr; }
+  }
+  @media (max-width:560px){
+    .grid{ grid-template-columns: 1fr; }
+    .avatar .photo{ width:120px; height:120px; font-size:34px; border-radius:16px; }
+    .cta-row{ flex-direction:column; align-items:flex-start;}
+  }
+
+  /* tiny flourish */
+  .logo{
+    display:inline-flex;
+    gap:10px;
+    align-items:center;
+    font-weight:700;
+    letter-spacing: -0.01em;
+  }
+  .logo-mark{
+    width:36px;height:36px;border-radius:9px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    display:inline-grid;place-items:center;font-weight:700;color:white;
+    box-shadow: 0 6px 18px rgba(6,95,70,0.08);
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <div class="logo">
+        <span class="logo-mark">.</span>
+        <div style="font-size:14px;color:#dff4ff">Aneira</div>
+      </div>
+
+      <nav style="display:flex;gap:12px;align-items:center">
+        <a href="#projects" class="btn btn-ghost" style="text-decoration:none">Projects</a>
+        <a href="#contact" class="btn btn-ghost" style="text-decoration:none">Contact</a>
+        <a href="#footer" class="btn btn-primary" style="text-decoration:none">Scroll ke Bawah</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div class="hero-card">
+        <h1>Halo — Aneira</h1>
+        <p class="lead">Freelancer UI/UX Designer & Frontend Developer. Mendesign tampilan antarmuka untuk website dan mobile application.</p>
+
+        <div class="cta-row">
+          <a href="#projects" class="btn btn-primary">Lihat Project</a>
+          <a href="#contact" class="btn btn-ghost">Hire / Kolab</a>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <div class="chip">HTML</div>
+          <div class="chip">CSS</div>
+          <div class="chip">Responsive</div>
+          <div class="chip">Figma</div>
+        </div>
+      </div>
+
+      <aside class="avatar">
+        <div class="photo">.</div>
+        <div style="font-weight:700">Aneira</div>
+        <div style="font-size:13px;color:#9fb7d6">UI/UX • Frontend</div>
+        <div class="skills" aria-hidden>
+          <!-- <span class="chip">Portfolio</span> -->
+          <span class="chip">Landing Page</span>
+          <span class="chip">Graphic Design</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="container">
+    <div class="section-title">
+      <h2>Projects</h2>
+      <div class="sub">Beberapa contoh karya</div>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Landing Page</h3>
+        <p>Responsive landing dengan animasi ringans.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Aplikasi Kalkulator</h3>
+        <p>Membuat kalkulator sederhana menggunakan HTML dan CSS.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Mini E-commerce UI</h3>
+        <p>Konsep UI/UX, card produk, dan checkout sederhana.</p>
+        <div class="tags"><span class="tag">Prototype</span><span class="tag">Figma</span></div>
+      </article>
+
+      <!-- <article class="card">
+        <h3>Dashboard Analitik</h3>
+        <p>Layout dashboard dengan cards dan tabel responsif.</p>
+        <div class="tags"><span class="tag">Design</span><span class="tag">UI</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Animated Microinteractions</h3>
+        <p>Eksperimen hover & focus untuk microinteractions.</p>
+        <div class="tags"><span class="tag">CSS</span><span class="tag">Animation</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Tiny Blog</h3>
+        <p>Template blog sederhana yang mudah dikustom.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">Accessibility</span></div>
+      </article> -->
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" style="padding-top:0">
+  <div class="container">
+    <div class="section-title">
+      <h2>Tentang Saya</h2>
+      <div class="sub">Sedikit cerita</div>
+    </div>
+
+    <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;">
+      <div style="flex:1;min-width:260px" class="card">
+        <h3>Aneira</h3>
+        <p>Mahasiswa baru di UNDIP di prodi logistik yang memiliki minat di bidang design.</p>
+      </div>
+
+      <div style="flex:1;min-width:260px" class="card">
+        <h3>Apa yang dicari?</h3>
+        <p>Projek dan kolaborasi tim. Prefer project yang berhubungan dengan UX dan animasi UI yang halus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Contact</h2>
+      <div class="sub">Let's talk</div>
+    </div>
+
+    <div class="contact-card card">
+      <div class="left">
+        <h3>Contact Me!</h3>
+        <p>Isi form atau langsung kirim email.</p>
+        <div style="margin-top:12px;font-size:13px;color:#bfe7ff">Email: nei@gmail.com</div>
+        <div style="margin-top:6px;font-size:13px;color:#bfe7ff">Tele: +62 812-1245-9876</div>
+      </div>
+
+      <div class="right">
+        <input class="input" placeholder="Nama" />
+        <input class="input" placeholder="Email" />
+        <input class="input" placeholder="Pesan singkat" style="height:90px" />
+        <a href="#footer" class="btn btn-primary" style="text-align:center;display:inline-block">Kirim</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer (target scroll) -->
+<footer id="footer">
+  <div class="container footer-inner">
+    <div>
+      <div style="font-weight:700">Nei</div>
+      <div style="font-size:13px;color:#9fb7d6">Frontend developer • UI lover</div>
+    </div>
+
+    <div style="text-align:right">
+      <div style="font-size:13px;color:#9fb7d6">© <span id="year"></span> Temanmu. All rights reserved.</div>
+      <div style="margin-top:8px">
+        <a href="#" class="btn btn-ghost" style="margin-right:6px">Twitter</a>
+        <a href="#" class="btn btn-ghost">Instagram</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- floating scroll button (anchor) -->
+<div class="scroll-bottom">
+  <a href="#footer" class="btn btn-primary" title="Scroll ke bawah">↓ Bawah</a>
+</div>
+
+<script>
+  // Sekedar set tahun otomatis (bukan untuk scroll logic)
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
